@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/head') %>
+        <title>Sign In</title>
+        <style>
+            /* =========================
+   PAGE BACKGROUND (PREMIUM)
+   ========================= */
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(at top left, #7f00ff, transparent 45%),
+        radial-gradient(at top right, #00c6ff, transparent 45%),
+        radial-gradient(at bottom left, #ff758c, transparent 45%),
+        radial-gradient(at bottom right, #f7971e, transparent 45%),
+        #0b1120;
+    background-attachment: fixed;
+}
+
+/* =========================
+   SIGN IN CARD
+   ========================= */
+
+.container {
+    max-width: 420px;
+    margin-top: 4rem !important;
+    padding: 2.2rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    animation: fadeUp 0.6s ease;
+}
+
+/* Animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   FORM LABELS & INPUTS
+   ========================= */
+
+.form-label {
+    font-weight: 600;
+    color: #222;
+}
+
+.form-control {
+    border-radius: 12px;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #ccc;
+    transition: all 0.25s ease;
+}
+
+.form-control:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+}
+
+/* =========================
+   HELP TEXT
+   ========================= */
+
+.form-text {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+/* =========================
+   BUTTON (CALL TO ACTION)
+   ========================= */
+
+.btn-primary {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.6rem;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    transition: all 0.35s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(99, 102, 241, 0.55);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+   ========================= */
+
+/* Tablets */
+@media (max-width: 768px) {
+    .container {
+        margin-top: 3rem !important;
+        padding: 2rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    body {
+        padding: 0 0.8rem;
+    }
+
+    .container {
+        margin-top: 2.5rem !important;
+        padding: 1.7rem;
+    }
+
+    .form-label {
+        font-size: 0.9rem;
+    }
+
+    .btn-primary {
+        font-size: 0.95rem;
+    }
+}
+
+        </style>
+</head>
+
+<body>
+    <%- include('./partials/nav') %>
+        <div class="container mt-4">
+            <form action="/user/signin" method="post">
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Email address</label>
+                    <input type="email" name="email" class="form-control" id="email" aria-describedby="email">
+                    <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputPassword1" class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" id="password">
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+        <%- include('./partials/scripts') %>
+</body>
+
+</html>

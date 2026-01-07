@@ -1,0 +1,196 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary bg-dark " data-bs-theme="dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Blogify</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+            aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Home</a>
+                </li>
+                <% if (locals.user) { %>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/blog/add-new"x>Add Blog</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Rishu Sharma
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/user/logout">Logout</a></li>
+                            </ul>
+                        </li>
+                <% } else { %>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/user/signup">Create Account</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/user/signin">Signin</a>
+                        </li>
+                    <% } %>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<% if (locals.error) { %>
+    <div class="alert alert-danger container mt-4" role="alert">
+        <%= locals.error %>
+    </div>
+<% } %>
+
+<style>
+    /* =========================
+   GLOBAL NAVBAR ENHANCEMENTS
+   ========================= */
+
+.navbar {
+    padding: 0.9rem 1.5rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar-brand {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff !important;
+}
+
+.navbar-nav {
+    gap: 0.4rem;
+}
+
+.nav-link {
+    position: relative;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Hover underline animation */
+.nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: 5px;
+    left: 50%;
+    background-color: #0d6efd;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+    width: 70%;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Active link highlight */
+.nav-link.active {
+    background-color: rgba(13, 110, 253, 0.25);
+    color: #fff !important;
+}
+
+/* =========================
+   DROPDOWN STYLING
+   ========================= */
+
+.dropdown-menu {
+    background-color: #1f1f1f;
+    border-radius: 12px;
+    padding: 0.5rem;
+    border: none;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.25s ease-in-out;
+}
+
+.dropdown-item {
+    color: #fff;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    transition: background-color 0.25s ease;
+}
+
+.dropdown-item:hover {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+/* Dropdown animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   ALERT UI ENHANCEMENT
+   ========================= */
+
+.alert {
+    border-radius: 12px;
+    font-weight: 500;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+   ========================= */
+
+/* Tablets */
+@media (max-width: 992px) {
+    .navbar {
+        padding: 0.7rem 1rem;
+    }
+
+    .navbar-brand {
+        font-size: 1.4rem;
+    }
+
+    .nav-link {
+        text-align: center;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 576px) {
+    .navbar {
+        padding: 0.6rem 0.8rem;
+    }
+
+    .navbar-brand {
+        font-size: 1.3rem;
+    }
+
+    .navbar-collapse {
+        margin-top: 0.8rem;
+        background-color: rgba(0, 0, 0, 0.95);
+        border-radius: 12px;
+        padding: 1rem;
+    }
+
+    .nav-link {
+        margin-bottom: 0.4rem;
+    }
+
+    .dropdown-menu {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+</style>

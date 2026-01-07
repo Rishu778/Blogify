@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Add New Blog</title>
+    <style>
+        /* =========================
+   PAGE BACKGROUND
+   ========================= */
+
+body {
+    background:
+        radial-gradient(at top left, #6366f1, transparent 45%),
+        radial-gradient(at bottom right, #22d3ee, transparent 45%),
+        #0f172a;
+    min-height: 100vh;
+}
+
+/* =========================
+   FORM CONTAINER
+   ========================= */
+
+.container {
+    max-width: 760px;
+    margin-top: 3rem !important;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(18px);
+    padding: 2.5rem 2.8rem;
+    border-radius: 22px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+    animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   FORM LABELS
+   ========================= */
+
+.form-label,
+label {
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 0.4rem;
+}
+
+/* =========================
+   INPUTS & TEXTAREA
+   ========================= */
+
+.form-control {
+    border-radius: 14px;
+    padding: 0.7rem 1rem;
+    border: 1px solid #cbd5f5;
+    transition: all 0.25s ease;
+}
+
+.form-control:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+}
+
+/* Large writing area */
+textarea#body {
+    min-height: 260px;
+    resize: vertical;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+/* =========================
+   FILE INPUT
+   ========================= */
+
+input[type="file"] {
+    padding: 0.5rem;
+    cursor: pointer;
+}
+
+/* =========================
+   SUBMIT BUTTON
+   ========================= */
+
+.btn-primary {
+    padding: 0.55rem 2.2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    transition: all 0.35s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(99, 102, 241, 0.55);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+   ========================= */
+
+/* Tablets */
+@media (max-width: 768px) {
+    .container {
+        padding: 2rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    body {
+        padding: 0 0.8rem;
+    }
+
+    .container {
+        padding: 1.8rem;
+    }
+
+    textarea#body {
+        min-height: 220px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <%- include('./partials/nav') %>
+        <div class="container mt-3">
+            <form action="/blog" method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="coverImage" class="form-label">Cover Image</label>
+                    <input type="file"  
+                    name="coverImage" 
+                    class="form-control" 
+                    id="coverImage" 
+                    aria-describedby="coverImage">
+                </div>
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text"  
+                    name="title" 
+                    class="form-control" 
+                    id="title" 
+                    aria-describedby="title">
+                </div>
+                <div class="mb-3">
+                    <label for="body">Body</label>
+                    <textarea name="body" class="form-control" id="body"></textarea>
+                </div>
+                <div class="mb-3">
+                    <button class="btn btn-primary">Submit</button>
+                </div>
+            </form>
+        </div>
+    <%- include('./partials/scripts') %>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Blogs</title>
+    <style>
+        /* =========================
+   PAGE BACKGROUND
+   ========================= */
+
+body {
+    background: linear-gradient(180deg, #f8fafc, #eef2ff);
+}
+
+/* =========================
+   BLOG CONTAINER
+   ========================= */
+
+.container {
+    max-width: 850px;
+}
+
+/* =========================
+   BLOG TITLE
+   ========================= */
+
+h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #0f172a;
+}
+
+/* =========================
+   COVER IMAGE
+   ========================= */
+
+.container img {
+    display: block;
+    max-width: 100%;
+    border-radius: 18px;
+    margin: 1.5rem 0;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* =========================
+   BLOG CONTENT
+   ========================= */
+
+p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #334155;
+    margin-top: 1.2rem;
+}
+
+/* =========================
+   AUTHOR SECTION
+   ========================= */
+
+.container.mt-4.mb-4 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.container.mt-4.mb-4 img {
+    width: 70px !important;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* =========================
+   COMMENTS SECTION
+   ========================= */
+
+.container.mt-3 h1 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+}
+
+/* Comment input */
+.form-control {
+    border-radius: 12px;
+    padding: 0.6rem 0.8rem;
+}
+
+.btn-sm {
+    border-radius: 20px;
+    padding: 0.3rem 1.2rem;
+}
+
+/* =========================
+   COMMENT CARDS
+   ========================= */
+
+.container.mt-3 > .mt-3 > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.7rem;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.container.mt-3 > .mt-3 img {
+    border-radius: 50%;
+    width: 40px !important;
+    height: 40px;
+    object-fit: cover;
+}
+
+/* Comment text */
+pre {
+    margin: 0.3rem 0 0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #374151;
+    white-space: pre-wrap;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+   ========================= */
+
+/* Tablets */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.9rem;
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .container.mt-4.mb-4 {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .container.mt-4.mb-4 img {
+        width: 60px !important;
+        height: 60px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <%- include('./partials/nav') %>
+
+    <div class="container mt-3">
+        <h1> <%= blog.title %> </h1>
+        <img src="<%= blog.coverImageUrl %>" width="300px" alt="">
+        <p><%= blog.body %></p>
+    </div>
+
+    <div class="container mt-4 mb-4">
+        <img src="<%= blog.createdBy.profileImageUrl %>" width="100px" alt=""><%= blog.createdBy.fullName %>
+    </div>
+
+    <div class="container mt-3">
+        <h1>Comments (<%= comments.length %>) </h1>
+        <% if (locals.user) { %>
+            <form action="/blog/comment/<%= blog._id %>" method="post">
+                <div class="mb-3">
+                    <input type="text"  
+                    name="content" 
+                    class="form-control" 
+                    placeholder="Enter your comment"
+                    >
+                    <button class="btn btn-sm btn-primary mt-2" type="submit">Post</button>
+                </div>
+        </form>
+        <% } %>
+        <div class = "mt-3">
+            <% comments.forEach(comment => { %>
+                <div>
+                    <img src="<%= comment.createdBy.profileImageUrl %>" width="40px" alt="">
+                    <%= comment.createdBy.fullName %>
+                    <pre><%= comment.content %></pre>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+
+    <%- include('./partials/scripts') %>
+</body>
+</html>
